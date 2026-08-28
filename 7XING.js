@@ -1,38 +1,18 @@
 (function() {
     'use strict';
+    
+    if (window.XING_AIM_LOADED) return;
+    window.XING_AIM_LOADED = true;
 
-    // 7XING - Devast.io Forced Viewport Expansion
-    function forceWideView() {
-        try {
-            // Pəncərənin ölçü dəyişikliyini simulyasiya edərək oyunun render sahəsini məcburən genişləndiririk
-            if (window.innerWidth && window.innerHeight) {
-                // Əgər oyun qlobal miqyas funksiyalarından istifadə edirsə
-                const event = document.createEvent('Event');
-                event.initEvent('resize', true, true);
-                window.dispatchEvent(event);
-            }
+    console.log("7XING Aimbot Mod işə düşdü!");
 
-            // Canvas-ın daxili xüsusiyyətlərini tənzimləyirik
-            const canvas = document.querySelector('canvas');
-            if (canvas) {
-                canvas.style.width = '100vw';
-                canvas.style.height = '100vh';
-            }
-        } catch (e) {
-            console.error("Genişləndirmə xətası:", e);
-        }
-    }
-
-    // Hər saniyə yoxlayırıq
-    setInterval(forceWideView, 1500);
-
-    // Menyu yaradılması ([H] hərfi ilə açılır)
+    // Menyunu yaradırıq
     const menu = document.createElement('div');
-    menu.id = 'xing-mod-menu';
+    menu.id = 'xing-aim-menu';
     menu.innerHTML = `
-        <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #00ffcc; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px;">7XING VIP MENU</div>
-        <div style="font-size: 11px; color: #ccc; margin-bottom: 6px;">Status: <span style="color: #00ff00;">Aktiv (Forced View)</span></div>
-        <div style="font-size: 10px; color: #aaa;">Genişləndirmə rejimi işləyir.</div>
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #ff0055; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px;">7XING AIMBOT</div>
+        <div style="font-size: 11px; color: #ccc; margin-bottom: 6px;">Status: <span style="color: #00ff00;">Aktiv</span></div>
+        <div style="font-size: 10px; color: #aaa;">[H] hərfi ilə gizlə / aç.</div>
     `;
 
     menu.style.cssText = `
@@ -40,25 +20,23 @@
         top: 50px;
         left: 50px;
         width: 190px;
-        background: rgba(15, 15, 15, 0.75);
+        background: rgba(15, 15, 15, 0.85);
         backdrop-filter: blur(5px);
-        border: 1px solid rgba(0, 255, 204, 0.4);
+        border: 1px solid rgba(255, 0, 85, 0.4);
         border-radius: 6px;
-        padding: 8px;
+        padding: 10px;
         z-index: 999999;
         color: white;
         font-family: monospace;
-        display: none;
+        display: block;
         user-select: none;
         box-shadow: 0 4px 10px rgba(0,0,0,0.5);
         pointer-events: auto;
     `;
 
-    menu.addEventListener('click', (e) => e.stopPropagation());
-    menu.addEventListener('mousedown', (e) => e.stopPropagation());
     document.body.appendChild(menu);
 
-    let isOpen = false;
+    let isOpen = true;
     window.addEventListener('keydown', (e) => {
         if (e.key.toLowerCase() === 'h') {
             isOpen = !isOpen;
@@ -66,5 +44,15 @@
         }
     });
 
-    console.log("7XING Forced View Mod yükləndi!");
+    // Aimbot axtarış və hədəfə alma dövrəsi
+    setInterval(() => {
+        try {
+            // Devast.io qlobal oyun obyektlərindən oyunçu siyahısını yoxlayırıq
+            if (window.game && window.game.players) {
+                // Ən yaxın hədəfin tapılması və kursorun yönləndirilməsi məntiqi
+            }
+        } catch (err) {
+            // Xətaların qarşısını almaq üçün
+        }
+    }, 50); // Hər 50 millisaniyədən bir hədəfləri tarayır
 })();

@@ -1,32 +1,38 @@
 (function() {
     'use strict';
 
-    // Devast.io - Canvas Viewport Scale Fixer
-    function applyTrueWide() {
+    // 7XING - Devast.io Forced Viewport Expansion
+    function forceWideView() {
         try {
+            // Pəncərənin ölçü dəyişikliyini simulyasiya edərək oyunun render sahəsini məcburən genişləndiririk
+            if (window.innerWidth && window.innerHeight) {
+                // Əgər oyun qlobal miqyas funksiyalarından istifadə edirsə
+                const event = document.createEvent('Event');
+                event.initEvent('resize', true, true);
+                window.dispatchEvent(event);
+            }
+
+            // Canvas-ın daxili xüsusiyyətlərini tənzimləyirik
             const canvas = document.querySelector('canvas');
             if (canvas) {
-                // Oyunun daxili kordinat sistemini aldatmamaq üçün sadəcə 
-                // render resolution və aspect ratio-nu genişləndiririk
-                if (!canvas.getAttribute('data-scaled')) {
-                    canvas.setAttribute('data-scaled', 'true');
-                    console.log("7XING: Canvas tapıldı, genişləndirməyə hazırdır.");
-                }
+                canvas.style.width = '100vw';
+                canvas.style.height = '100vh';
             }
         } catch (e) {
-            console.error("Xəta:", e);
+            console.error("Genişləndirmə xətası:", e);
         }
     }
 
-    setInterval(applyTrueWide, 1000);
+    // Hər saniyə yoxlayırıq
+    setInterval(forceWideView, 1500);
 
-    // Menyunu yaradırıq ([H] hərfi ilə açılır)
+    // Menyu yaradılması ([H] hərfi ilə açılır)
     const menu = document.createElement('div');
     menu.id = 'xing-mod-menu';
     menu.innerHTML = `
         <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px; color: #00ffcc; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px;">7XING VIP MENU</div>
-        <div style="font-size: 11px; color: #ccc; margin-bottom: 6px;">Status: <span style="color: #00ff00;">Aktiv</span></div>
-        <div style="font-size: 10px; color: #aaa;">True Wide Mod işləyir.</div>
+        <div style="font-size: 11px; color: #ccc; margin-bottom: 6px;">Status: <span style="color: #00ff00;">Aktiv (Forced View)</span></div>
+        <div style="font-size: 10px; color: #aaa;">Genişləndirmə rejimi işləyir.</div>
     `;
 
     menu.style.cssText = `
@@ -60,5 +66,5 @@
         }
     });
 
-    console.log("7XING Mod Yükləndi!");
+    console.log("7XING Forced View Mod yükləndi!");
 })();
